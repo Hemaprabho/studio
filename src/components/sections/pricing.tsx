@@ -44,7 +44,7 @@ const PricingCard = ({ plan }: { plan: typeof plans[0] }) => (
         plan.isPopular && "scale-105 border-0"
     )}>
         {plan.isPopular && (
-            <div className="absolute inset-[-1000%] animate-spin-slow bg-[conic-gradient(from_90deg_at_50%_50%,hsl(var(--accent))_0%,hsl(var(--primary))_50%,hsl(var(--accent))_100%)]" />
+            <div className="absolute inset-[-1000%] animate-spin-slow bg-[conic-gradient(from_90deg_at_50%_50%,hsl(var(--accent))_0%,hsl(var(--primary)/0.5)_50%,hsl(var(--accent))_100%)]" />
         )}
         <div className={cn("relative z-10 flex h-full flex-col justify-between text-center", plan.isPopular && "bg-background rounded-xl -m-7 p-7")}>
             <div>
@@ -56,13 +56,13 @@ const PricingCard = ({ plan }: { plan: typeof plans[0] }) => (
                 <ul className="space-y-4 text-left">
                     {plan.statements.map(statement => (
                         <li key={statement} className="flex items-center gap-3 text-lg text-white/80">
-                            <Check className="h-5 w-5 flex-shrink-0 text-primary" />
+                            <Check className="h-5 w-5 flex-shrink-0 text-accent" />
                             <span>{statement}</span>
                         </li>
                     ))}
                 </ul>
             </div>
-            <Button size="lg" className="mt-10 w-full rounded-full bg-primary py-3 font-bold text-primary-foreground transition-transform hover:scale-105 disabled:opacity-50"
+            <Button size="lg" className="mt-10 w-full rounded-full bg-primary text-primary-foreground py-3 font-bold transition-transform hover:scale-105 disabled:opacity-50"
              disabled={plan.name === 'Enterprise'}>
                 {plan.name === 'Enterprise' ? 'Contact Us' : 'Choose Plan'}
             </Button>
@@ -75,7 +75,7 @@ export default function Pricing() {
     return (
         <section className="py-24 px-4">
             <div className="mx-auto max-w-5xl text-center">
-                <h2 className="font-headline text-4xl md:text-5xl">Obsidian Pricing</h2>
+                <h2 className="font-headline text-4xl md:text-5xl">Pricing that Makes Sense</h2>
                 <p className="mt-4 text-lg text-white/70">Choose your weapon. Unlock the power of humanized AI content.</p>
             </div>
             <div className="mx-auto mt-16 grid max-w-7xl grid-cols-1 gap-8 md:grid-cols-3">

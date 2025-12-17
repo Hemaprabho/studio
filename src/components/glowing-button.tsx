@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { Button } from "./ui/button";
 
 export const GlowingButton = ({
   children,
@@ -10,13 +11,14 @@ export const GlowingButton = ({
   onClick?: () => void;
 }) => {
   return (
-    <button 
+    <Button 
       onClick={onClick}
-      className={cn("relative inline-flex h-12 overflow-hidden rounded-full p-[1.5px] focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background", className)}>
+      size="lg"
+      className={cn("relative overflow-hidden rounded-full font-bold text-lg h-14 px-8", className)}>
       <span className="absolute inset-[-1000%] animate-spin-slow bg-[conic-gradient(from_90deg_at_50%_50%,hsl(var(--accent))_0%,hsl(var(--primary))_50%,hsl(var(--accent))_100%)]" />
-      <span className="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-black px-6 text-sm font-medium text-white backdrop-blur-3xl">
+      <span className="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-background px-6 text-sm font-medium text-white backdrop-blur-3xl">
         {children}
       </span>
-    </button>
+    </Button>
   );
 };
