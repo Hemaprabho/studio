@@ -49,16 +49,23 @@
   body {
     @apply bg-background text-foreground;
   }
-  body::before {
-    content: "";
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAMAAAAp4XiGAAAAUVBMVEWFhYWDg4N3d3dtbW17e3t1dXVtbW1paWlra2txcXFycnJxcXJubm5+fn5wcHBvb296enp4eHhwcHBubm5wcHB3d3d5eXl2dnZ1dXV5eXl3d3d2dnZ2dnYF3P5MAAAAG3RSTlNAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAvEOwtAAAAYklEQVR42u3PSw0AIAwDwZx//5y3EULPEA3g715jLhO0ZC1Iq/93g2h9w+DkwGkDM6K+19MhEUKD+5/3eCE0Bv4t9a93DqDGQpTzPEv83uB8w8shc0TO00A0s/XjAAAAAElFTkSuQmCC');
-    opacity: 0.03;
-    z-index: -10;
-    pointer-events: none;
-  }
+}
+
+.bg-grid-white\/10 {
+    background-image:
+        linear-gradient(to right, theme(colors.white / 5%) 1px, transparent 1px),
+        linear-gradient(to bottom, theme(colors.white / 5%) 1px, transparent 1px);
+    background-size: 30px 30px;
+}
+.bg-grid-white\/20 {
+    background-image:
+        linear-gradient(to right, theme(colors.white / 10%) 1px, transparent 1px),
+        linear-gradient(to bottom, theme(colors.white / 10%) 1px, transparent 1px);
+    background-size: 90px 90px;
+}
+.bg-grid-accent\/70 {
+    background-image:
+        linear-gradient(to right, hsl(var(--accent) / 0.6) 1px, transparent 1px),
+        linear-gradient(to bottom, hsl(var(--accent) / 0.6) 1px, transparent 1px);
+    background-size: 150px 150px;
 }

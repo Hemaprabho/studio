@@ -11,7 +11,7 @@ export default {
     extend: {
       fontFamily: {
         body: ['Inter', 'sans-serif'],
-        headline: ['"Space Grotesk"', 'sans-serif'],
+        headline: ['"Syne"', 'sans-serif'],
         code: ['"Source Code Pro"', 'monospace'],
       },
       colors: {
@@ -137,7 +137,7 @@ export default {
         'spin-slow-very': 'spin 20s linear infinite',
         'float': 'float 3s ease-in-out infinite',
         'hue-rotate': 'hue-rotate 10s linear infinite',
-        'fade-in-up': 'fade-in-up 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards',
+        'fade-in-up': 'fade-in-up 0.5s ease-out forwards',
         'glow-text': 'glow-text 3s ease-in-out infinite',
         'glow-text-secondary': 'glow-text-secondary 3s ease-in-out infinite',
       },
