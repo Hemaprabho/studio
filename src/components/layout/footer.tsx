@@ -7,7 +7,7 @@ export default function Footer() {
                 </div>
                 
                 <p className="text-center text-sm text-white/40">
-                    Stop writing for machines. Start writing for people.
+                    &copy; {new Date().getFullYear()} Ghostwriter AI. All rights reserved.
                 </p>
 
                  <div className="flex items-center gap-2">
@@ -15,7 +15,7 @@ export default function Footer() {
                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                         <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
                     </span>
-                    <span className="text-sm text-white/60 font-code">System Status: Undetected</span>
+                    <span className="text-sm text-white/60 font-code">System Status: Nominal</span>
                 </div>
             </div>
         </footer>
