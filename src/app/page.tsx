@@ -4,6 +4,8 @@ import DetectorGraveyard from '@/components/sections/detector-graveyard';
 import BentoGrid from '@/components/sections/bento-grid';
 import HumanitySlider from '@/components/sections/humanity-slider';
 import Footer from '@/components/layout/footer';
+import HowItWorks from '@/components/sections/how-it-works';
+import WhoIsItFor from '@/components/sections/who-is-it-for';
 
 export default function Home() {
   return (
@@ -14,6 +16,8 @@ export default function Home() {
         <Hero />
         <DetectorGraveyard />
         <BentoGrid />
+        <HowItWorks />
+        <WhoIsItFor />
         <HumanitySlider />
       </main>
       <Footer />

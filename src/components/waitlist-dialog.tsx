@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -13,14 +13,19 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { motion } from 'framer-motion';
-import { addDoc, collection } from 'firebase/firestore';
+import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
 import { useFirestore } from '@/firebase/client';
 
 export default function WaitlistDialog({ open, onOpenChange }: { open: boolean, onOpenChange: (open: boolean) => void }) {
   const [email, setEmail] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [isClient, setIsClient] = useState(false);
   const { toast } = useToast();
   const firestore = useFirestore();
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const joinWaitlist = async (email: string) => {
     if (!firestore) {
@@ -31,14 +36,14 @@ export default function WaitlistDialog({ open, onOpenChange }: { open: boolean, 
     }
     await addDoc(collection(firestore, 'waitlist'), {
       email,
-      timestamp: new Date(),
+      timestamp: serverTimestamp(),
     });
     return { success: true };
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!firestore) {
+    if (!isClient || !firestore) {
       toast({
         variant: 'destructive',
         title: 'Connecting to servers...',
@@ -86,11 +91,11 @@ export default function WaitlistDialog({ open, onOpenChange }: { open: boolean, 
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 className="bg-zinc-900 border-zinc-700 text-white h-12 text-base"
-                disabled={!firestore}
+                disabled={!isClient || !firestore}
               />
             </div>
             <DialogFooter>
-              <Button type="submit" disabled={isLoading || !firestore} className="w-full bg-primary text-primary-foreground hover:bg-primary/90 h-12 font-bold text-base">
+              <Button type="submit" disabled={isLoading || !isClient || !firestore} className="w-full bg-primary text-primary-foreground hover:bg-primary/90 h-12 font-bold text-base">
                 {isLoading ? 'Joining...' : 'Join Waitlist'}
               </Button>
             </DialogFooter>
