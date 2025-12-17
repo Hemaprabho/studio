@@ -7,6 +7,7 @@ import { ArrowRight, Sparkles, Stars, WandSparkles } from 'lucide-react';
 import { Textarea } from '../ui/textarea';
 import { cn } from '@/lib/utils';
 import { useMousePosition } from '@/hooks/use-mouse-position';
+import { GlowingButton } from '../glowing-button';
 
 const roboticText = `Input your AI-generated text here. For example: "The aforementioned study indicates a significant correlation between variables, necessitating further investigation to ascertain causality."`;
 const humanizedText = `So, this study? It's basically saying there's a link between these things. But, we still need to dig deeper to see if one actually causes the other.`;
@@ -37,6 +38,7 @@ const GridBackground = () => {
 
     return (
         <div ref={ref} className="absolute inset-0 -z-10 h-full w-full overflow-hidden">
+             <div className="absolute inset-0 z-[-1] bg-grid-white/10 [mask-image:radial-gradient(ellipse_at_center,white,transparent_50%)]"></div>
             <div
                 className="absolute inset-0 h-full w-full bg-background bg-grid-white/10"
                 style={{
@@ -79,7 +81,7 @@ export default function Hero() {
             </Button>
             
             <h1 className="font-headline text-5xl md:text-7xl lg:text-8xl tracking-tighter
-                animate-fade-in-up mt-6
+                animate-fade-in-up mt-6 animate-glow-text
                 bg-gradient-to-b from-white to-gray-400 bg-clip-text text-transparent"
                 style={{ animationDelay: '0.1s' }}
             >
@@ -90,9 +92,9 @@ export default function Hero() {
             </p>
 
             <div className="mt-8 z-10 animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
-                <Button size="lg" className="h-14 px-8 text-lg rounded-full bg-primary text-primary-foreground hover:bg-primary/90 transition-transform hover:scale-105 shadow-[0_0_20px_theme(colors.primary/0.3)] group">
+                <GlowingButton>
                     Start Humanizing Now <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
-                </Button>
+                </GlowingButton>
             </div>
         </div>
         
