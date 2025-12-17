@@ -13,25 +13,39 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { motion } from 'framer-motion';
-
-// Mock function until backend is implemented
-const joinWaitlist = async (email: string) => {
-  console.log(`Adding ${email} to waitlist`);
-  // Simulate network request
-  await new Promise((resolve) => setTimeout(resolve, 1000));
-  if (!email || !email.includes('@')) {
-    throw new Error('Please enter a valid email address.');
-  }
-  return { success: true };
-};
+import { addDoc, collection } from 'firebase/firestore';
+import { useFirestore } from '@/firebase/client';
 
 export default function WaitlistDialog({ open, onOpenChange }: { open: boolean, onOpenChange: (open: boolean) => void }) {
   const [email, setEmail] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
+  const firestore = useFirestore();
+
+  const joinWaitlist = async (email: string) => {
+    if (!firestore) {
+      throw new Error('Firestore is not ready.');
+    }
+    if (!email || !email.includes('@')) {
+      throw new Error('Please enter a valid email address.');
+    }
+    await addDoc(collection(firestore, 'waitlist'), {
+      email,
+      timestamp: new Date(),
+    });
+    return { success: true };
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!firestore) {
+      toast({
+        variant: 'destructive',
+        title: 'Connecting to servers...',
+        description: 'Please wait a moment and try again.',
+      });
+      return;
+    }
     setIsLoading(true);
     try {
       await joinWaitlist(email);
@@ -54,7 +68,7 @@ export default function WaitlistDialog({ open, onOpenChange }: { open: boolean, 
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[425px] bg-background border-white/10">
+      <DialogContent className="sm:max-w-[425px] bg-background border-white/10 rounded-2xl">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
           <DialogHeader>
             <DialogTitle className="font-headline text-2xl text-white">Join the Waitlist</DialogTitle>
@@ -71,11 +85,12 @@ export default function WaitlistDialog({ open, onOpenChange }: { open: boolean, 
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="bg-zinc-800 border-zinc-700 text-white"
+                className="bg-zinc-900 border-zinc-700 text-white h-12 text-base"
+                disabled={!firestore}
               />
             </div>
             <DialogFooter>
-              <Button type="submit" disabled={isLoading} className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
+              <Button type="submit" disabled={isLoading || !firestore} className="w-full bg-primary text-primary-foreground hover:bg-primary/90 h-12 font-bold text-base">
                 {isLoading ? 'Joining...' : 'Join Waitlist'}
               </Button>
             </DialogFooter>
