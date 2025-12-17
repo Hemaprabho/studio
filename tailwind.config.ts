@@ -11,8 +11,8 @@ export default {
     extend: {
       fontFamily: {
         body: ['Inter', 'sans-serif'],
-        headline: ['Inter', 'sans-serif'],
-        code: ['monospace'],
+        headline: ['"Space Grotesk"', 'sans-serif'],
+        code: ['"Source Code Pro"', 'monospace'],
       },
       colors: {
         background: 'hsl(var(--background))',
@@ -88,10 +88,32 @@ export default {
             height: '0',
           },
         },
+        marquee: {
+          '0%': { transform: 'translateX(0%)' },
+          '100%': { transform: 'translateX(-50%)' },
+        },
+        'pulse-beam': {
+          '0%, 100%': { opacity: '0.5', boxShadow: '0 0 5px hsl(var(--primary) / 0.2)' },
+          '50%': { opacity: '1', boxShadow: '0 0 20px hsl(var(--primary) / 0.7)' },
+        },
+        flicker: {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0.6' },
+          '25%, 75%': { opacity: '0.8' },
+        },
+        float: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-10px)' },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
+        'marquee': 'marquee 60s linear infinite',
+        'pulse-beam': 'pulse-beam 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'flicker': 'flicker 3s linear infinite',
+        'spin-slow': 'spin 5s linear infinite',
+        'float': 'float 3s ease-in-out infinite',
       },
     },
   },
