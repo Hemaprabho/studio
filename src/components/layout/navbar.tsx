@@ -5,12 +5,9 @@ import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
-import WaitlistDialog from '@/components/waitlist-dialog';
-
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [isWaitlistOpen, setIsWaitlistOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -31,14 +28,17 @@ export default function Navbar() {
                   Ghostwriter AI
               </Link>
               <nav className="flex items-center gap-4">
-                  <Button variant="ghost" className="hidden md:flex" onClick={() => setIsWaitlistOpen(true)}>Log In</Button>
-                  <Button className="group rounded-full bg-primary text-primary-foreground hover:bg-primary/90" onClick={() => setIsWaitlistOpen(true)}>
-                      Join the Waitlist <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  <Button variant="ghost" className="hidden md:flex" asChild>
+                    <Link href="https://tally.so/r/44BBpr" target="_blank">Log In</Link>
+                  </Button>
+                  <Button className="group rounded-full bg-primary text-primary-foreground hover:bg-primary/90" asChild>
+                      <Link href="https://tally.so/r/44BBpr" target="_blank">
+                        Join the Waitlist <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      </Link>
                   </Button>
               </nav>
           </div>
       </header>
-      <WaitlistDialog open={isWaitlistOpen} onOpenChange={setIsWaitlistOpen} />
     </>
   );
 }

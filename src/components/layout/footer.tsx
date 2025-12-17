@@ -1,4 +1,3 @@
-import { Twitter, Linkedin, Github } from 'lucide-react';
 import Link from 'next/link';
 
 export default function Footer() {
@@ -8,28 +7,20 @@ export default function Footer() {
             <div className="flex flex-col gap-4">
                 <h3 className="font-headline text-2xl font-bold text-white">Ghostwriter AI</h3>
                 <p className="text-white/60">Undetectable AI. Unmistakably Human.</p>
-                <div className="flex gap-4 mt-2">
-                    <Link href="#" className="text-white/60 hover:text-white transition-colors"><Twitter size={20} /></Link>
-                    <Link href="#" className="text-white/60 hover:text-white transition-colors"><Linkedin size={20} /></Link>
-                    <Link href="#" className="text-white/60 hover:text-white transition-colors"><Github size={20} /></Link>
-                </div>
             </div>
             <div className="flex flex-col gap-4">
                 <h4 className="font-bold text-lg text-white/80">Product</h4>
-                <Link href="#" className="text-white/60 hover:text-white transition-colors">Features</Link>
-                <Link href="#" className="text-white/60 hover:text-white transition-colors">Pricing</Link>
-                <Link href="#" className="text-white/60 hover:text-white transition-colors">Changelog</Link>
+                <Link href="/#features" className="text-white/60 hover:text-white transition-colors">Features</Link>
             </div>
             <div className="flex flex-col gap-4">
                 <h4 className="font-bold text-lg text-white/80">Company</h4>
-                <Link href="#" className="text-white/60 hover:text-white transition-colors">About</Link>
-                <Link href="#" className="text-white/60 hover:text-white transition-colors">Blog</Link>
-                <Link href="#" className="text-white/60 hover:text-white transition-colors">Contact</Link>
+                <Link href="/about" className="text-white/60 hover:text-white transition-colors">About</Link>
+                <Link href="/contact" className="text-white/60 hover:text-white transition-colors">Contact</Link>
             </div>
             <div className="flex flex-col gap-4">
                 <h4 className="font-bold text-lg text-white/80">Legal</h4>
-                <Link href="#" className="text-white/60 hover:text-white transition-colors">Privacy Policy</Link>
-                <Link href="#" className="text-white/60 hover:text-white transition-colors">Terms of Service</Link>
+                <Link href="/privacy-policy" className="text-white/60 hover:text-white transition-colors">Privacy Policy</Link>
+                <Link href="/terms-of-service" className="text-white/60 hover:text-white transition-colors">Terms of Service</Link>
             </div>
         </div>
         <div className="mx-auto max-w-7xl mt-12 pt-8 border-t border-white/10 flex items-center justify-between">

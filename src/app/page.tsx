@@ -15,7 +15,9 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <DetectorGraveyard />
-        <BentoGrid />
+        <div id="features">
+          <BentoGrid />
+        </div>
         <HowItWorks />
         <WhoIsItFor />
         <HumanitySlider />

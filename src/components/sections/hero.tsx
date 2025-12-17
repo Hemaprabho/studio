@@ -1,15 +1,14 @@
 "use client";
 
-import React, { useState } from 'react';
+import React from 'react';
+import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Sparkles } from 'lucide-react';
-import WaitlistDialog from '@/components/waitlist-dialog';
 
 const roboticText = `Input your AI-generated text here. For example: "The aforementioned study indicates a significant correlation between variables, necessitating further investigation to ascertain causality."`;
 const humanizedText = `So, this study? It's basically saying there's a link between these things. But, we still need to dig deeper to see if one actually causes the other.`;
 
 export default function Hero() {
-  const [isWaitlistOpen, setIsWaitlistOpen] = useState(false);
 
   return (
     <>
@@ -44,8 +43,10 @@ export default function Hero() {
               </p>
 
               <div className="mt-8 z-10 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
-                  <Button size="lg" className="group rounded-full bg-primary text-primary-foreground h-14 px-8 text-lg font-bold" onClick={() => setIsWaitlistOpen(true)}>
+                  <Button size="lg" className="group rounded-full bg-primary text-primary-foreground h-14 px-8 text-lg font-bold" asChild>
+                    <Link href="https://tally.so/r/44BBpr" target="_blank">
                       Join the Waitlist <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                    </Link>
                   </Button>
               </div>
           </div>
@@ -66,7 +67,6 @@ export default function Hero() {
               </div>
           </div>
       </section>
-      <WaitlistDialog open={isWaitlistOpen} onOpenChange={setIsWaitlistOpen} />
     </>
   );
 }
