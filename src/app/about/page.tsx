@@ -13,7 +13,7 @@ export default function AboutPage() {
       <Navbar />
       <main className="flex-1 px-4 py-24 sm:py-32">
         <div className="mx-auto max-w-5xl text-center">
-          <h1 className="font-headline text-5xl md:text-7xl font-extrabold tracking-tighter bg-gradient-to-b from-white to-gray-400 bg-clip-text text-transparent">
+          <h1 className="font-headline text-5xl md:text-7xl font-extrabold tracking-tighter text-foreground">
             About Ghostwriter AI
           </h1>
           <p className="mt-6 max-w-3xl mx-auto text-lg text-white/70">
@@ -32,8 +32,6 @@ export default function AboutPage() {
                             height={280}
                             className="rounded-full object-cover border-4 border-white/10 shadow-2xl group-hover:scale-105 transition-transform duration-300"
                         />
-                         <div className="absolute -inset-1 rounded-full border-2 border-primary animate-spin-slow" style={{ animationDirection: 'reverse' }}></div>
-                         <div className="absolute -inset-2 rounded-full border-t-2 border-b-2 border-accent animate-spin-slow"></div>
                     </div>
                 </div>
                 <div className="md:col-span-2 text-white/90">
@@ -42,9 +40,9 @@ export default function AboutPage() {
                     <p className="text-md mt-1 text-white/60">16-year-old from Durgapur, currently in Class 10 at DAV Model School.</p>
                     
                     <div className="flex flex-wrap gap-2 mt-4">
-                        <Badge variant="outline" className="border-primary/50 text-primary bg-primary/10"><Bot className="h-3 w-3 mr-1.5" /> AI</Badge>
-                        <Badge variant="outline" className="border-primary/50 text-primary bg-primary/10"><Code className="h-3 w-3 mr-1.5" /> App Development</Badge>
-                        <Badge variant="outline" className="border-primary/50 text-primary bg-primary/10"><Camera className="h-3 w-3 mr-1.5" /> Filmmaking</Badge>
+                        <Badge variant="outline" className="border-white/20 text-foreground bg-white/10"><Bot className="h-3 w-3 mr-1.5" /> AI</Badge>
+                        <Badge variant="outline" className="border-white/20 text-foreground bg-white/10"><Code className="h-3 w-3 mr-1.5" /> App Development</Badge>
+                        <Badge variant="outline" className="border-white/20 text-foreground bg-white/10"><Camera className="h-3 w-3 mr-1.5" /> Filmmaking</Badge>
                     </div>
                     <div className="mt-6 space-y-4 text-white/80">
                         <p>I'm passionate about building things I genuinely care about. I love the process of creating something from scratch—whether it's coding a new feature, understanding how AI models think, or crafting a story through film.</p>

@@ -8,7 +8,7 @@ export default function PrivacyPolicyPage() {
       <Navbar />
       <main className="flex-1 px-4 py-24 sm:py-32">
         <div className="mx-auto max-w-4xl">
-          <h1 className="font-headline text-center text-5xl md:text-7xl font-extrabold tracking-tighter bg-gradient-to-b from-white to-gray-400 bg-clip-text text-transparent">
+          <h1 className="font-headline text-center text-5xl md:text-7xl font-extrabold tracking-tighter text-foreground">
             Privacy Policy
           </h1>
           <p className="mt-6 text-center text-lg text-white/70">

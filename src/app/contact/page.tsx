@@ -40,13 +40,13 @@ export default function ContactPage() {
       <Navbar />
       <main className="flex-1 px-4 py-24 sm:py-32">
         <div className="mx-auto max-w-4xl text-center">
-          <h1 className="font-headline text-5xl md:text-7xl font-extrabold tracking-tighter bg-gradient-to-b from-white to-gray-400 bg-clip-text text-transparent">
+          <h1 className="font-headline text-5xl md:text-7xl font-extrabold tracking-tighter text-foreground">
             Get In Touch
           </h1>
           <p className="mt-6 max-w-2xl mx-auto text-lg text-white/70">
             Have questions or feedback? We'd love to hear from you. Reach out to us directly or check our FAQs below.
           </p>
-          <a href="mailto:hemaprabho37@gmail.com" className="mt-8 inline-block text-lg text-accent hover:text-white transition-colors">
+          <a href="mailto:hemaprabho37@gmail.com" className="mt-8 inline-block text-lg text-foreground/80 hover:text-foreground transition-colors">
             hemaprabho37@gmail.com
           </a>
         </div>

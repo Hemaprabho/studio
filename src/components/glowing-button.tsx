@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import { Button } from "./ui/button";
+import { ArrowRight } from "lucide-react";
 
 export const GlowingButton = ({
   children,
@@ -14,11 +15,8 @@ export const GlowingButton = ({
     <Button 
       onClick={onClick}
       size="lg"
-      className={cn("relative overflow-hidden rounded-full font-bold text-lg h-14 px-8 group", className)}>
-      <span className="absolute inset-[-1000%] animate-spin-slow bg-[conic-gradient(from_90deg_at_50%_50%,hsl(var(--accent))_0%,hsl(var(--primary))_50%,hsl(var(--accent))_100%)]" />
-      <span className="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-background px-6 text-sm font-medium text-white backdrop-blur-3xl group-hover:scale-105 transition-transform duration-300">
-        {children}
-      </span>
+      className={cn("group rounded-full bg-primary text-primary-foreground hover:bg-primary/90", className)}>
+      {children} <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
     </Button>
   );
 };

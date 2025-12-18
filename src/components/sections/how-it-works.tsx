@@ -46,8 +46,8 @@ export default function HowItWorks() {
                 viewport={{ once: true, amount: 0.5 }}
                 transition={{ delay: index * 0.15, duration: 0.5 }}
               >
-                <Card className="relative p-8 h-full bg-card/80 border-white/10 text-left group transition-all duration-300 hover:border-primary/50 hover:bg-card">
-                    <div className="flex items-center justify-center h-16 w-16 rounded-full bg-primary/20 text-primary mb-6 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-12">
+                <Card className="relative p-8 h-full bg-card/80 border-white/10 text-left group transition-all duration-300 hover:border-white/20 hover:bg-card">
+                    <div className="flex items-center justify-center h-16 w-16 rounded-full bg-white/10 text-foreground mb-6 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-12">
                         <step.icon className="h-8 w-8" />
                     </div>
                     <h3 className="font-headline text-xl text-white">{step.title}</h3>

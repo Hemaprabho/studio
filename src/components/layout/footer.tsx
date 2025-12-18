@@ -6,7 +6,7 @@ export default function Footer() {
         <div className="mx-auto max-w-7xl grid grid-cols-1 md:grid-cols-4 gap-8">
             <div className="flex flex-col gap-4">
                 <h3 className="font-headline text-2xl font-bold text-white">Ghostwriter AI</h3>
-                <p className="text-white/60">Undetectable AI. Unmistakably Human.</p>
+                <p className="text-white/60">AI Intelligence. Human Soul.</p>
             </div>
             <div className="flex flex-col gap-4">
                 <h4 className="font-bold text-lg text-white/80">Product</h4>

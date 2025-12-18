@@ -38,7 +38,7 @@ export default function HumanitySlider() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.5 }}
                     transition={{ duration: 0.5 }}
-                    className="font-headline text-4xl md:text-5xl animate-gradient-text"
+                    className="font-headline text-4xl md:text-5xl text-foreground"
                 >
                     Feel The Difference
                 </motion.h2>
@@ -61,7 +61,7 @@ export default function HumanitySlider() {
                         <div 
                             className="absolute inset-0 transition-opacity duration-500" 
                             style={{
-                                background: `radial-gradient(circle at center, hsl(var(--primary) / ${value[0] / 100 * 0.15}) 0%, transparent 70%)`,
+                                background: `radial-gradient(circle at center, hsl(var(--foreground) / ${value[0] / 100 * 0.05}) 0%, transparent 70%)`,
                             }}
                         ></div>
                         <AnimatePresence mode="wait">

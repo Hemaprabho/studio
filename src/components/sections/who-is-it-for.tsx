@@ -45,8 +45,8 @@ export default function WhoIsItFor() {
               transition={{ delay: index * 0.1, duration: 0.4 }}
               className="group"
             >
-              <Card className="relative flex flex-col items-center text-center p-8 rounded-2xl bg-card/80 border border-white/10 hover:border-accent/50 transition-all duration-300 h-full hover:-translate-y-2">
-                <div className="flex items-center justify-center h-16 w-16 rounded-full bg-accent/20 text-accent mb-6 transition-transform duration-300 group-hover:scale-110">
+              <Card className="relative flex flex-col items-center text-center p-8 rounded-2xl bg-card/80 border border-white/10 hover:border-white/20 transition-all duration-300 h-full hover:-translate-y-2">
+                <div className="flex items-center justify-center h-16 w-16 rounded-full bg-white/10 text-foreground mb-6 transition-transform duration-300 group-hover:scale-110">
                   <user.icon className="h-8 w-8" />
                 </div>
                 <h3 className="font-headline text-xl text-white">{user.title}</h3>

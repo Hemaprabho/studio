@@ -5,40 +5,43 @@ import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
+import { motion, useScroll, useMotionValueEvent } from 'framer-motion';
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const { scrollY } = useScroll();
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 10);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    const previous = scrollY.getPrevious();
+    if (latest > previous && latest > 150) {
+      setHidden(true);
+    } else {
+      setHidden(false);
+    }
+  });
 
   return (
-    <>
-      <header className="fixed top-0 left-0 right-0 z-50 p-4">
-          <div className={cn(
-              "mx-auto flex max-w-7xl items-center justify-between rounded-full border border-white/10 bg-background/50 p-2 pl-6 pr-2 shadow-lg transition-all duration-300 ease-in-out",
-              scrolled ? "backdrop-blur-md scale-95" : "backdrop-blur-sm scale-100"
-          )}>
-              <Link href="/" className="font-headline text-xl font-bold text-white">
-                  Ghostwriter AI
-              </Link>
-              <nav className="flex items-center gap-4">
-                  <Button variant="ghost" className="hidden md:flex" asChild>
-                    <Link href="https://tally.so/r/44BBpr" target="_blank">Log In</Link>
-                  </Button>
-                  <Button className="group rounded-full bg-primary text-primary-foreground hover:bg-primary/90" asChild>
-                      <Link href="https://tally.so/r/44BBpr" target="_blank">
-                        Join the Waitlist <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                      </Link>
-                  </Button>
-              </nav>
-          </div>
-      </header>
-    </>
+    <motion.header 
+      variants={{
+        visible: { y: 0 },
+        hidden: { y: "-120%" },
+      }}
+      animate={hidden ? "hidden" : "visible"}
+      transition={{ duration: 0.35, ease: "easeInOut" }}
+      className="fixed top-0 left-0 right-0 z-50 p-4"
+    >
+        <div className="mx-auto flex max-w-7xl items-center justify-between rounded-full border border-white/10 bg-background/50 p-2 pl-6 pr-2 shadow-lg backdrop-blur-md">
+            <Link href="/" className="font-headline text-xl font-bold text-white">
+                Ghostwriter AI
+            </Link>
+            <nav className="flex items-center gap-4">
+                <Button className="group rounded-full bg-primary text-primary-foreground hover:bg-primary/90" asChild>
+                    <Link href="https://tally.so/r/44BBpr" target="_blank">
+                      Join the Waitlist <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </Link>
+                </Button>
+            </nav>
+        </div>
+    </motion.header>
   );
 }

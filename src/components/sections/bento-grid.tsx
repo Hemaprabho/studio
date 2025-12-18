@@ -14,8 +14,8 @@ const BentoCard = ({ children, className, ...props }: React.ComponentProps<typeo
         transition={{ duration: 0.5 }}
         className="h-full"
     >
-        <Card className={cn("bg-white/5 border-white/10 backdrop-blur-lg shadow-xl flex flex-col p-6 h-full relative overflow-hidden group", className)} {...props}>
-            <div className="absolute -inset-px bg-gradient-to-r from-primary to-accent rounded-xl opacity-0 group-hover:opacity-60 transition-opacity duration-300" />
+        <Card className={cn("bg-card/50 border-white/10 backdrop-blur-lg shadow-xl flex flex-col p-6 h-full relative overflow-hidden group", className)} {...props}>
+            <div className="absolute -inset-px bg-gradient-to-r from-white/10 to-white/30 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             <div className="relative z-10 h-full flex flex-col">
                 {children}
             </div>
@@ -41,7 +41,7 @@ const AnimatedWaveform = () => {
             {Array.from({ length: 60 }).map((_, i) => (
                 <span
                     key={i}
-                    className="w-1.5 rounded-full bg-gradient-to-t from-primary/50 to-accent/80 transition-all duration-300"
+                    className="w-1.5 rounded-full bg-gradient-to-t from-white/20 to-white/70 transition-all duration-300"
                     style={{
                         height: `${10 + 70 * Math.abs(Math.sin(i * 0.2 + time * 0.001) * Math.cos(i * 0.1 + time * 0.0005))}px`
                     }}
@@ -54,8 +54,8 @@ const AnimatedWaveform = () => {
 const FeatureCard = ({ icon: Icon, title, description, className }: { icon: React.ElementType, title: string, description: string, className?: string}) => (
     <BentoCard className={cn("justify-between", className)}>
         <div>
-            <div className="h-12 w-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
-                <Icon className="h-6 w-6 text-primary" />
+            <div className="h-12 w-12 rounded-lg bg-white/10 flex items-center justify-center mb-4">
+                <Icon className="h-6 w-6 text-foreground" />
             </div>
             <h3 className="font-headline text-2xl">{title}</h3>
             <p className="text-white/70 mt-2 text-sm">{description}</p>
@@ -93,13 +93,13 @@ export default function BentoGrid() {
                         <div className="mt-auto -mb-6 -mx-6 h-40 bg-grid-slate-900/[0.04] bg-grid-slate-100/[0.03] [mask-image:linear-gradient(0deg,black,transparent)] flex items-end">
                             <div className="relative w-full h-full">
                                 <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[90%] h-32">
-                                    <div className="h-full w-full rounded-t-lg border-t border-x border-primary/20 bg-primary/10 shadow-inner -skew-x-12 relative">
-                                        <div className="absolute top-2 left-2 w-2 h-2 rounded-full bg-primary/50 animate-pulse"></div>
+                                    <div className="h-full w-full rounded-t-lg border-t border-x border-white/10 bg-white/5 shadow-inner -skew-x-12 relative">
+                                        <div className="absolute top-2 left-2 w-2 h-2 rounded-full bg-white/30 animate-pulse"></div>
                                     </div>
                                 </div>
                                 <div className="absolute bottom-0 left-1/2 -translate-x-[calc(50%-2rem)] w-[90%] h-24">
-                                    <div className="h-full w-full rounded-t-lg border-t border-x border-accent/20 bg-accent/10 shadow-inner -skew-x-12 relative">
-                                        <div className="absolute top-2 left-2 w-2 h-2 rounded-full bg-accent/50 animate-pulse delay-100"></div>
+                                    <div className="h-full w-full rounded-t-lg border-t border-x border-white/20 bg-white/10 shadow-inner -skew-x-12 relative">
+                                        <div className="absolute top-2 left-2 w-2 h-2 rounded-full bg-white/50 animate-pulse delay-100"></div>
                                     </div>
                                 </div>
                             </div>
