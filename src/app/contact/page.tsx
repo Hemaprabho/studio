@@ -8,16 +8,28 @@ const faqs = [
         answer: "You paste your AI-generated text into our platform. Our engine analyzes it and rewrites it to sound natural and human-like, infusing it with varied sentence structures, richer vocabulary, and a more authentic tone, all while preserving your core message."
     },
     {
-        question: "Will the content pass AI detectors?",
+        question: "Will my content pass AI detectors?",
         answer: "Yes. Our primary goal is to create content that is indistinguishable from human writing. We continuously test and update our algorithms to bypass all major AI detection tools, including those used by academic institutions and search engines."
     },
     {
-        question: "Is the generated content truly original?",
-        answer: "Absolutely. Our platform doesn't just spin content; it genuinely rewrites it. The output is 100% original and will pass any plagiarism checker."
+        question: "Is the generated content truly original and plagiarism-free?",
+        answer: "Absolutely. Our platform doesn't just spin content; it genuinely rewrites it from the ground up. The output is 100% original and will pass any plagiarism checker."
     },
     {
         question: "Can it match my specific writing style?",
-        answer: "Our upcoming 'Voice Clone' feature will allow you to provide samples of your writing. The AI will learn your unique style, tone, and vocabulary to produce content that sounds just like you."
+        answer: "Yes. Our 'Voice Clone' feature allows you to provide samples of your writing. The AI learns your unique style, tone, and vocabulary to produce content that sounds just like you."
+    },
+    {
+        question: "What makes Ghostwriter AI different from other AI writers?",
+        answer: "Most AI writers focus on generating content from prompts. We specialize in transforming existing AI-generated text into something that's undetectable and authentically human. Our 'Voice Clone' and 'SEO Guard' features are designed to enhance your content, not just create more of it."
+    },
+    {
+        question: "Is there a word limit for the text I can process?",
+        answer: "Our plans are designed to be generous. The Pro plan allows for up to 50,000 words per month, and we offer custom Enterprise solutions for unlimited usage."
+    },
+    {
+        question: "What languages do you support?",
+        answer: "Currently, Ghostwriter AI is optimized for English. However, we are actively working on expanding our multi-language capabilities. Stay tuned for updates!"
     }
 ]
 

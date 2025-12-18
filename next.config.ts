@@ -28,6 +28,12 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'mwljmmnnvbfknjweybai.supabase.co',
+        port: '',
+        pathname: '/**',
+      }
     ],
   },
 };

@@ -46,10 +46,13 @@ const AnimatedWaveform = () => {
 };
 
 const FeatureCard = ({ icon: Icon, title, description, className, iconClassName }: { icon: React.ElementType, title: string, description: string, className?: string, iconClassName?: string}) => (
-    <BentoCard className={cn("relative overflow-hidden", className)}>
-        <h3 className="font-headline text-2xl">{title}</h3>
-        <p className="text-white/70 mt-2 text-sm">{description}</p>
-        <div className={cn("absolute -bottom-4 -right-4 h-24 w-24 text-white/10", iconClassName)}>
+    <BentoCard className={cn("relative overflow-hidden group", className)}>
+        <div className="absolute -inset-px bg-gradient-to-r from-accent to-primary rounded-xl opacity-0 group-hover:opacity-70 transition-opacity duration-300" />
+        <div className="relative z-10">
+            <h3 className="font-headline text-2xl">{title}</h3>
+            <p className="text-white/70 mt-2 text-sm">{description}</p>
+        </div>
+        <div className={cn("absolute -bottom-4 -right-4 h-24 w-24 text-white/10 transition-transform duration-300 group-hover:scale-110", iconClassName)}>
             <Icon className="h-full w-full" />
         </div>
     </BentoCard>
