@@ -52,7 +52,7 @@ export default function ContactPage() {
         </div>
         
         <div className="mx-auto max-w-3xl mt-16">
-            <h2 className="text-center font-headline text-3xl md:text-4xl text-white mb-8">Frequently Asked Questions</h2>
+            <h2 className="text-center font-headline text-3xl md:text-4xl text-white mb-8 font-extrabold tracking-tighter">Frequently Asked Questions</h2>
             <Accordion type="single" collapsible className="w-full">
                 {faqs.map((faq, index) => (
                     <AccordionItem value={`item-${index}`} key={index} className="border-b-white/10">

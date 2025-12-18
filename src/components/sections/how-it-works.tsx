@@ -31,7 +31,7 @@ export default function HowItWorks() {
   return (
     <section className="py-24 sm:py-32 px-4 bg-black/30">
       <div className="mx-auto max-w-7xl text-center">
-        <h2 className="font-headline text-4xl md:text-5xl text-white">How It Works</h2>
+        <h2 className="font-headline text-4xl md:text-5xl font-extrabold tracking-tighter text-white">How It Works</h2>
         <p className="mt-4 text-lg text-white/70 max-w-3xl mx-auto">
           Transforming your AI content into authentic, human-like text is a simple four-step process.
         </p>

@@ -67,7 +67,7 @@ export default function BentoGrid() {
     return (
         <section className="py-24 sm:py-32 px-4 md:px-8">
             <div className="mx-auto max-w-7xl text-center mb-16">
-                <h2 className="font-headline text-4xl md:text-5xl text-white">Feature Universe</h2>
+                <h2 className="font-headline text-4xl md:text-5xl font-extrabold tracking-tighter text-white">Feature Universe</h2>
                 <p className="mt-4 text-lg text-white/70 max-w-3xl mx-auto">
                     An ecosystem of powerful tools designed to give your content a soul.
                 </p>

@@ -35,7 +35,7 @@ export default function AboutPage() {
                     </div>
                 </div>
                 <div className="md:col-span-2 text-white/90">
-                    <h2 className="font-headline text-4xl text-white">The Founder's Story</h2>
+                    <h2 className="font-headline text-4xl font-extrabold tracking-tighter text-white">The Founder's Story</h2>
                     <p className="text-lg mt-2 text-white/70 font-semibold">Hemaprabho Bhattacharyya</p>
                     <p className="text-md mt-1 text-white/60">16-year-old from Durgapur, currently in Class 10 at DAV Model School.</p>
                     
@@ -62,7 +62,7 @@ export default function AboutPage() {
         </div>
 
         <div className="mx-auto max-w-4xl mt-24 sm:mt-32 text-left space-y-6 text-white/80">
-            <h2 className="text-4xl font-headline text-white text-center">Our Vision</h2>
+            <h2 className="text-4xl font-headline text-white text-center font-extrabold tracking-tighter">Our Vision</h2>
             <p className="text-lg text-center text-white/70 max-w-3xl mx-auto">In a world flooded with generic, robotic-sounding content, we saw a need for a tool that could restore authenticity.</p>
             <div className="grid md:grid-cols-2 gap-8 pt-8">
                 <div className="bg-card/50 p-6 rounded-lg border border-white/10">

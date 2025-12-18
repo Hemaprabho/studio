@@ -38,7 +38,7 @@ export default function HumanitySlider() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.5 }}
                     transition={{ duration: 0.5 }}
-                    className="font-headline text-4xl md:text-5xl text-foreground"
+                    className="font-headline text-4xl md:text-5xl font-extrabold tracking-tighter text-foreground"
                 >
                     Feel The Difference
                 </motion.h2>

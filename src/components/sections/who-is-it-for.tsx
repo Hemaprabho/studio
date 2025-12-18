@@ -31,7 +31,7 @@ export default function WhoIsItFor() {
   return (
     <section className="py-24 sm:py-32 px-4 bg-background">
       <div className="mx-auto max-w-7xl text-center">
-        <h2 className="font-headline text-4xl md:text-5xl text-white">Who Is This For?</h2>
+        <h2 className="font-headline text-4xl md:text-5xl font-extrabold tracking-tighter text-white">Who Is This For?</h2>
         <p className="mt-4 text-lg text-white/70 max-w-3xl mx-auto">
           Whether you're a student, a professional, or a creative, Ghostwriter AI empowers you to write with confidence.
         </p>
