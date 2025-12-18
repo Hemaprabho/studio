@@ -33,31 +33,60 @@ export default function HumanitySlider() {
     return (
         <section className="py-24 sm:py-32 px-4 bg-background">
             <div className="mx-auto max-w-3xl text-center">
-                <h2 className="font-headline text-4xl md:text-5xl animate-gradient-text">Feel The Difference</h2>
-                <p className="mt-4 text-lg text-white/70">Drag the slider to experience the transformation in real-time. Go from robotic to remarkably human.</p>
-                <Card className="relative mt-12 text-left p-8 bg-card border-white/10 backdrop-blur-lg shadow-xl transition-all duration-500 overflow-hidden min-h-[14rem] flex items-center">
-                    <div 
-                        className="absolute inset-0 transition-opacity duration-500" 
-                        style={{
-                            background: `radial-gradient(circle at center, hsl(var(--primary) / ${value[0] / 100 * 0.15}) 0%, transparent 70%)`,
-                        }}
-                    ></div>
-                    <AnimatePresence mode="wait">
-                        <motion.p
-                            key={textKey}
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -20 }}
-                            transition={{ duration: 0.3 }}
-                            className={cn(
-                                "text-lg md:text-xl leading-relaxed transition-all duration-300 relative z-10",
-                                value[0] < 25 ? 'font-code text-white/60' : 'font-body text-white/90'
-                            )}>
-                            {displayedText}
-                        </motion.p>
-                    </AnimatePresence>
-                </Card>
-                <div className="mt-12">
+                <motion.h2 
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.5 }}
+                    transition={{ duration: 0.5 }}
+                    className="font-headline text-4xl md:text-5xl animate-gradient-text"
+                >
+                    Feel The Difference
+                </motion.h2>
+                <motion.p 
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.5 }}
+                    transition={{ duration: 0.5, delay: 0.1 }}
+                    className="mt-4 text-lg text-white/70"
+                >
+                    Drag the slider to experience the transformation in real-time. Go from robotic to remarkably human.
+                </motion.p>
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.5 }}
+                    transition={{ duration: 0.5, delay: 0.2 }}
+                >
+                    <Card className="relative mt-12 text-left p-8 bg-card border-white/10 backdrop-blur-lg shadow-xl transition-all duration-500 overflow-hidden min-h-[14rem] flex items-center">
+                        <div 
+                            className="absolute inset-0 transition-opacity duration-500" 
+                            style={{
+                                background: `radial-gradient(circle at center, hsl(var(--primary) / ${value[0] / 100 * 0.15}) 0%, transparent 70%)`,
+                            }}
+                        ></div>
+                        <AnimatePresence mode="wait">
+                            <motion.p
+                                key={textKey}
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: -20 }}
+                                transition={{ duration: 0.3 }}
+                                className={cn(
+                                    "text-lg md:text-xl leading-relaxed transition-all duration-300 relative z-10",
+                                    value[0] < 25 ? 'font-code text-white/60' : 'font-body text-white/90'
+                                )}>
+                                {displayedText}
+                            </motion.p>
+                        </AnimatePresence>
+                    </Card>
+                </motion.div>
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.5 }}
+                    transition={{ duration: 0.5, delay: 0.3 }}
+                    className="mt-12"
+                >
                     <Slider
                         defaultValue={[100]}
                         max={100}
@@ -69,7 +98,7 @@ export default function HumanitySlider() {
                         <span className="flex items-center gap-2"><Bot className="h-4 w-4"/> Robotic</span>
                         <span className="flex items-center gap-2">Human <User className="h-4 w-4"/></span>
                     </div>
-                </div>
+                </motion.div>
             </div>
         </section>
     );
