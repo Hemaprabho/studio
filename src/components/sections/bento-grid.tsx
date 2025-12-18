@@ -25,8 +25,10 @@ const BentoCard = ({ children, className, ...props }: React.ComponentProps<typeo
 
 const AnimatedWaveform = () => {
     const [time, setTime] = React.useState(0);
+    const [isMounted, setIsMounted] = React.useState(false);
 
     React.useEffect(() => {
+        setIsMounted(true);
         let frameId: number;
         const animate = (timestamp: number) => {
             setTime(timestamp);
@@ -35,6 +37,20 @@ const AnimatedWaveform = () => {
         frameId = requestAnimationFrame(animate);
         return () => cancelAnimationFrame(frameId);
     }, []);
+
+    if (!isMounted) {
+        return (
+            <div className="w-full h-full min-h-[10rem] flex justify-center items-center gap-1.5 mt-auto -mb-6 -ml-6 -mr-6 px-6 overflow-hidden">
+                {Array.from({ length: 60 }).map((_, i) => (
+                    <span
+                        key={i}
+                        className="w-1.5 rounded-full bg-gradient-to-t from-white/20 to-white/70"
+                        style={{ height: `10px` }}
+                    />
+                ))}
+            </div>
+        );
+    }
 
     return (
         <div className="w-full h-full min-h-[10rem] flex justify-center items-center gap-1.5 mt-auto -mb-6 -ml-6 -mr-6 px-6 overflow-hidden">
