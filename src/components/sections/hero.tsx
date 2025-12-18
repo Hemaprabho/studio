@@ -11,10 +11,7 @@ const humanizedText = `So, this study? It's basically saying there's a link betw
 export default function Hero() {
 
   return (
-    <motion.section 
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8 }}
+    <section 
         className="relative flex flex-col items-center justify-center overflow-hidden px-4 pt-40 pb-20 text-center"
     >
         <div className="absolute top-0 left-0 -z-20 h-full w-full bg-background" />
@@ -24,23 +21,27 @@ export default function Hero() {
             <motion.h1 
                 initial={{ y: 20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-                className="font-headline text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tighter text-foreground"
+                transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
+                className="font-headline text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tighter"
             >
-                Undetectable AI.
+                <span className="bg-gradient-to-b from-foreground to-foreground/30 bg-clip-text text-transparent">
+                  Undetectable AI.
+                </span>
             </motion.h1>
             <motion.h1 
                 initial={{ y: 20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.3 }}
-                className="font-headline text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tighter text-foreground"
+                transition={{ duration: 0.5, delay: 0.3, ease: "easeOut" }}
+                className="font-headline text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tighter"
             >
-                Unmistakably Human.
+                <span className="bg-gradient-to-b from-foreground to-foreground/30 bg-clip-text text-transparent">
+                  Unmistakably Human.
+                </span>
             </motion.h1>
             <motion.p 
                 initial={{ y: 20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.4 }}
+                transition={{ duration: 0.5, delay: 0.4, ease: "easeOut" }}
                 className="mt-6 max-w-2xl text-lg text-white/70 z-10"
             >
                 Transform robotic AI text into authentic, engaging content that bypasses every detector and connects with your audience.
@@ -49,7 +50,7 @@ export default function Hero() {
             <motion.div 
                 initial={{ y: 20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.5 }}
+                transition={{ duration: 0.5, delay: 0.5, ease: "easeOut" }}
                 className="mt-8 z-10"
             >
               <Link href="https://tally.so/r/44BBpr" target="_blank">
@@ -61,9 +62,9 @@ export default function Hero() {
         </div>
         
         <motion.div 
-            initial={{ y: 20, opacity: 0 }}
+            initial={{ y: 50, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.6 }}
+            transition={{ duration: 0.8, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="relative w-full max-w-4xl mt-24 z-10"
         >
             <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] h-48 bg-[radial-gradient(ellipse_at_center,hsl(var(--foreground)/0.05)_0%,transparent_60%)] pointer-events-none" />
@@ -80,6 +81,6 @@ export default function Hero() {
                 </div>
             </div>
         </motion.div>
-    </motion.section>
+    </section>
   );
 }
