@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 import { motion, useScroll, useMotionValueEvent } from 'framer-motion';
+import Image from 'next/image';
 
 export default function Navbar() {
   const [hidden, setHidden] = useState(false);
@@ -31,8 +32,17 @@ export default function Navbar() {
       className="fixed top-0 left-0 right-0 z-50 p-4"
     >
         <div className="mx-auto flex max-w-7xl items-center justify-between rounded-full border border-white/10 bg-background/50 p-2 pl-6 pr-2 shadow-lg backdrop-blur-md">
-            <Link href="/" className="font-headline text-xl font-bold text-white">
-                Ghostwriter AI
+            <Link href="/" className="flex items-center gap-3">
+                <Image 
+                    src="https://mwljmmnnvbfknjweybai.supabase.co/storage/v1/object/public/ghostwriter/Gemini_Generated_Image_dy1sthdy1sthdy1s%20(1).png" 
+                    alt="Ghostwriter AI Logo"
+                    width={28}
+                    height={28}
+                    className="w-7 h-7"
+                />
+                <span className="font-headline text-xl font-bold text-white">
+                    Ghostwriter AI
+                </span>
             </Link>
             <nav className="flex items-center gap-4">
                 <Button className="group rounded-full bg-primary text-primary-foreground hover:bg-primary/90" asChild>
