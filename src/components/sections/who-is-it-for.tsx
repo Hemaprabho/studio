@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { PenTool, Briefcase, GraduationCap, Code } from 'lucide-react';
+import { Card } from '../ui/card';
 
 const userTypes = [
   {
@@ -28,7 +29,7 @@ const userTypes = [
 
 export default function WhoIsItFor() {
   return (
-    <section className="py-24 px-4 bg-black/30">
+    <section className="py-24 sm:py-32 px-4 bg-background">
       <div className="mx-auto max-w-7xl text-center">
         <h2 className="font-headline text-4xl md:text-5xl text-white">Who Is This For?</h2>
         <p className="mt-4 text-lg text-white/70 max-w-3xl mx-auto">
@@ -42,13 +43,15 @@ export default function WhoIsItFor() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, amount: 0.5 }}
               transition={{ delay: index * 0.1, duration: 0.4 }}
-              className="group relative flex flex-col items-center text-center p-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
+              className="group"
             >
-              <div className="flex items-center justify-center h-16 w-16 rounded-full bg-accent/20 text-accent mb-6 group-hover:scale-110 transition-transform">
-                <user.icon className="h-8 w-8" />
-              </div>
-              <h3 className="font-headline text-xl text-white">{user.title}</h3>
-              <p className="mt-2 text-white/60 flex-grow">{user.description}</p>
+              <Card className="relative flex flex-col items-center text-center p-8 rounded-2xl bg-card/80 border border-white/10 hover:border-accent/50 transition-all duration-300 h-full hover:-translate-y-2">
+                <div className="flex items-center justify-center h-16 w-16 rounded-full bg-accent/20 text-accent mb-6 transition-transform duration-300 group-hover:scale-110">
+                  <user.icon className="h-8 w-8" />
+                </div>
+                <h3 className="font-headline text-xl text-white">{user.title}</h3>
+                <p className="mt-2 text-white/60 flex-grow">{user.description}</p>
+              </Card>
             </motion.div>
           ))}
         </div>

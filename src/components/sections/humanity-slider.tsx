@@ -31,17 +31,17 @@ export default function HumanitySlider() {
     }, [value]);
     
     return (
-        <section className="py-24 px-4 bg-black/30">
+        <section className="py-24 sm:py-32 px-4 bg-background">
             <div className="mx-auto max-w-3xl text-center">
-                <h2 className="font-headline text-4xl md:text-5xl animate-glow-text-secondary">Feel The Difference</h2>
+                <h2 className="font-headline text-4xl md:text-5xl animate-gradient-text">Feel The Difference</h2>
                 <p className="mt-4 text-lg text-white/70">Drag the slider to experience the transformation in real-time. Go from robotic to remarkably human.</p>
-                <Card className="relative mt-12 text-left p-8 bg-white/5 border-white/10 backdrop-blur-lg shadow-xl transition-all duration-500 overflow-hidden min-h-[12rem]">
-                    <div className={cn(
-                        "absolute -top-4 -left-4 w-16 h-16 rounded-full bg-primary/20 transition-all duration-500",
-                    )} style={{
-                        transform: `scale(${value[0]/100 * 3 + 1})`,
-                        opacity: value[0]/100 * 0.5
-                    }}></div>
+                <Card className="relative mt-12 text-left p-8 bg-card border-white/10 backdrop-blur-lg shadow-xl transition-all duration-500 overflow-hidden min-h-[14rem] flex items-center">
+                    <div 
+                        className="absolute inset-0 transition-opacity duration-500" 
+                        style={{
+                            background: `radial-gradient(circle at center, hsl(var(--primary) / ${value[0] / 100 * 0.15}) 0%, transparent 70%)`,
+                        }}
+                    ></div>
                     <AnimatePresence mode="wait">
                         <motion.p
                             key={textKey}

@@ -27,30 +27,35 @@ export default function AboutPage() {
                     <div className="relative group">
                         <Image 
                             src={founderImage}
-                            alt="Founder's Photo"
+                            alt="Hemaprabho Bhattacharyya"
                             width={280}
                             height={280}
                             className="rounded-full object-cover border-4 border-white/10 shadow-2xl group-hover:scale-105 transition-transform duration-300"
                         />
-                        <div className="absolute inset-0 rounded-full border-4 border-accent animate-pulse-beam pointer-events-none"></div>
+                         <div className="absolute -inset-1 rounded-full border-2 border-primary animate-spin-slow" style={{ animationDirection: 'reverse' }}></div>
+                         <div className="absolute -inset-2 rounded-full border-t-2 border-b-2 border-accent animate-spin-slow"></div>
                     </div>
                 </div>
                 <div className="md:col-span-2 text-white/90">
                     <h2 className="font-headline text-4xl text-white">The Founder's Story</h2>
-                    <p className="text-lg mt-2 text-white/70">Hey! I'm a 16-year-old from Durgapur, currently in Class 10 at DAV Model School while building things I genuinely care about.</p>
-                    <div className="flex gap-2 mt-4">
-                        <Badge variant="outline" className="border-accent/50 text-accent bg-accent/10"><Bot className="h-3 w-3 mr-1.5" /> AI</Badge>
-                        <Badge variant="outline" className="border-accent/50 text-accent bg-accent/10"><Code className="h-3 w-3 mr-1.5" /> App Development</Badge>
-                        <Badge variant="outline" className="border-accent/50 text-accent bg-accent/10"><Camera className="h-3 w-3 mr-1.5" /> Filmmaking</Badge>
+                    <p className="text-lg mt-2 text-white/70 font-semibold">Hemaprabho Bhattacharyya</p>
+                    <p className="text-md mt-1 text-white/60">16-year-old from Durgapur, currently in Class 10 at DAV Model School.</p>
+                    
+                    <div className="flex flex-wrap gap-2 mt-4">
+                        <Badge variant="outline" className="border-primary/50 text-primary bg-primary/10"><Bot className="h-3 w-3 mr-1.5" /> AI</Badge>
+                        <Badge variant="outline" className="border-primary/50 text-primary bg-primary/10"><Code className="h-3 w-3 mr-1.5" /> App Development</Badge>
+                        <Badge variant="outline" className="border-primary/50 text-primary bg-primary/10"><Camera className="h-3 w-3 mr-1.5" /> Filmmaking</Badge>
                     </div>
                     <div className="mt-6 space-y-4 text-white/80">
-                        <p>I love the process of creating something from scratch—whether it's coding a new feature, understanding how AI models think, or crafting a story through film.</p>
+                        <p>I'm passionate about building things I genuinely care about. I love the process of creating something from scratch—whether it's coding a new feature, understanding how AI models think, or crafting a story through film.</p>
+                        
                         <h3 className="font-semibold text-white pt-4 border-t border-white/10">What I've Accomplished</h3>
-                        <ul className="list-disc list-inside space-y-2">
-                            <li><span className="font-semibold">Award-Winning Filmmaker:</span> Won 3rd place at the World Audio Visual and Entertainment Summit's Young Filmmakers' Challenge from 1,200+ global entries. Presenting at the Dadasaheb Phalke Awards and international film festivals in 2025.</li>
-                            <li><span className="font-semibold">Self-Taught Developer:</span> Built 30+ frontend applications by teaching myself to code, learning to create things that actually matter to users.</li>
-                            <li><span className="font-semibold">Continuous Learner:</span> Completed the AI Generalist certification from Outskill, and currently taking courses on prompt engineering, app development, and emerging technologies.</li>
+                        <ul className="list-disc list-inside space-y-3">
+                            <li><span className="font-semibold text-white">Award-Winning Filmmaker:</span> Won 3rd place at the World Audio Visual and Entertainment Summit's Young Filmmakers' Challenge from 1,200+ global entries. Presenting at the Dadasaheb Phalke Awards and international film festivals in 2025.</li>
+                            <li><span className="font-semibold text-white">Self-Taught Developer:</span> Built 30+ frontend applications by teaching myself to code, learning to create things that actually matter to users.</li>
+                            <li><span className="font-semibold text-white">Continuous Learner:</span> Completed the AI Generalist certification from Outskill, and currently taking courses on prompt engineering, app development, and emerging technologies.</li>
                         </ul>
+                        
                         <h3 className="font-semibold text-white pt-4 border-t border-white/10">My Mission</h3>
                         <p>I want to build technology that's accessible and creates real impact. I'm still figuring things out, but I'm excited about the journey. Always happy to connect with other builders, creators, and anyone who loves talking about ideas that could change the world.</p>
                     </div>
@@ -58,7 +63,7 @@ export default function AboutPage() {
             </div>
         </div>
 
-        <div className="mx-auto max-w-4xl mt-24 text-left space-y-6 text-white/80">
+        <div className="mx-auto max-w-4xl mt-24 sm:mt-32 text-left space-y-6 text-white/80">
             <h2 className="text-4xl font-headline text-white text-center">Our Vision</h2>
             <p className="text-lg text-center text-white/70 max-w-3xl mx-auto">In a world flooded with generic, robotic-sounding content, we saw a need for a tool that could restore authenticity.</p>
             <div className="grid md:grid-cols-2 gap-8 pt-8">

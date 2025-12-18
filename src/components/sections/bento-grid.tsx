@@ -8,11 +8,17 @@ import { motion } from 'framer-motion';
 
 const BentoCard = ({ children, className, ...props }: React.ComponentProps<typeof Card>) => (
     <motion.div
-        whileHover={{ scale: 1.03, transition: { duration: 0.2 } }}
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.5 }}
         className="h-full"
     >
-        <Card className={cn("bg-white/5 border-white/10 backdrop-blur-lg shadow-xl flex flex-col p-6 h-full", className)} {...props}>
-            {children}
+        <Card className={cn("bg-white/5 border-white/10 backdrop-blur-lg shadow-xl flex flex-col p-6 h-full relative overflow-hidden group", className)} {...props}>
+            <div className="absolute -inset-px bg-gradient-to-r from-primary to-accent rounded-xl opacity-0 group-hover:opacity-60 transition-opacity duration-300" />
+            <div className="relative z-10 h-full flex flex-col">
+                {children}
+            </div>
         </Card>
     </motion.div>
 );
@@ -31,13 +37,13 @@ const AnimatedWaveform = () => {
     }, []);
 
     return (
-        <div className="w-full h-40 flex justify-center items-center gap-1 mt-auto">
-            {Array.from({ length: 50 }).map((_, i) => (
+        <div className="w-full h-full min-h-[10rem] flex justify-center items-center gap-1.5 mt-auto -mb-6 -ml-6 -mr-6 px-6 overflow-hidden">
+            {Array.from({ length: 60 }).map((_, i) => (
                 <span
                     key={i}
-                    className="w-1.5 rounded-full bg-gradient-to-t from-primary to-accent transition-all duration-300"
+                    className="w-1.5 rounded-full bg-gradient-to-t from-primary/50 to-accent/80 transition-all duration-300"
                     style={{
-                        height: `${10 + 60 * Math.abs(Math.sin(i * 0.25 + time * 0.0015) * Math.cos(time * 0.0003))}px`
+                        height: `${10 + 70 * Math.abs(Math.sin(i * 0.2 + time * 0.001) * Math.cos(i * 0.1 + time * 0.0005))}px`
                     }}
                 />
             ))}
@@ -45,37 +51,62 @@ const AnimatedWaveform = () => {
     );
 };
 
-const FeatureCard = ({ icon: Icon, title, description, className, iconClassName }: { icon: React.ElementType, title: string, description: string, className?: string, iconClassName?: string}) => (
-    <BentoCard className={cn("relative overflow-hidden group", className)}>
-        <div className="absolute -inset-px bg-gradient-to-r from-accent to-primary rounded-xl opacity-0 group-hover:opacity-70 transition-opacity duration-300" />
-        <div className="relative z-10">
+const FeatureCard = ({ icon: Icon, title, description, className }: { icon: React.ElementType, title: string, description: string, className?: string}) => (
+    <BentoCard className={cn("justify-between", className)}>
+        <div>
+            <div className="h-12 w-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
+                <Icon className="h-6 w-6 text-primary" />
+            </div>
             <h3 className="font-headline text-2xl">{title}</h3>
             <p className="text-white/70 mt-2 text-sm">{description}</p>
-        </div>
-        <div className={cn("absolute -bottom-4 -right-4 h-24 w-24 text-white/10 transition-transform duration-300 group-hover:scale-110", iconClassName)}>
-            <Icon className="h-full w-full" />
         </div>
     </BentoCard>
 );
 
 export default function BentoGrid() {
     return (
-        <section className="py-24 px-4 md:px-8">
+        <section className="py-24 sm:py-32 px-4 md:px-8">
+            <div className="mx-auto max-w-7xl text-center mb-16">
+                <h2 className="font-headline text-4xl md:text-5xl text-white">Feature Universe</h2>
+                <p className="mt-4 text-lg text-white/70 max-w-3xl mx-auto">
+                    An ecosystem of powerful tools designed to give your content a soul.
+                </p>
+            </div>
             <div className="mx-auto max-w-7xl">
-                <div className="grid grid-cols-1 md:grid-cols-3 auto-rows-[18rem] gap-6">
-                    <BentoCard className="md:col-span-2 row-span-2 justify-between">
-                        <div>
-                            <h3 className="font-headline text-3xl">Voice Clone</h3>
-                            <p className="text-white/70 mt-2">The AI learns your unique writing style, making every piece of text unmistakably yours.</p>
+                <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 auto-rows-[22rem] gap-6">
+                    <BentoCard className="md:col-span-2 lg:col-span-2 row-span-2">
+                        <div className="flex flex-col h-full">
+                            <div className="flex-shrink-0">
+                                <h3 className="font-headline text-3xl">Voice Clone</h3>
+                                <p className="text-white/70 mt-2">The AI learns your unique writing style, making every piece of text unmistakably yours.</p>
+                            </div>
+                            <div className="flex-grow flex items-end">
+                                <AnimatedWaveform />
+                            </div>
                         </div>
-                        <AnimatedWaveform />
                     </BentoCard>
                     <FeatureCard icon={Search} title="SEO Guard" description="Humanize content without losing keyword rankings." />
                     <FeatureCard icon={Bot} title="Bypass Detection" description="Evade all major AI detectors with confidence." />
+                    <BentoCard className="lg:col-span-2">
+                        <h3 className="font-headline text-2xl">Batch Processing</h3>
+                        <p className="text-white/70 mt-2 text-sm">Process up to 50,000 words at once. Perfect for large documents and ebooks.</p>
+                        <div className="mt-auto -mb-6 -mx-6 h-40 bg-grid-slate-900/[0.04] bg-grid-slate-100/[0.03] [mask-image:linear-gradient(0deg,black,transparent)] flex items-end">
+                            <div className="relative w-full h-full">
+                                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[90%] h-32">
+                                    <div className="h-full w-full rounded-t-lg border-t border-x border-primary/20 bg-primary/10 shadow-inner -skew-x-12 relative">
+                                        <div className="absolute top-2 left-2 w-2 h-2 rounded-full bg-primary/50 animate-pulse"></div>
+                                    </div>
+                                </div>
+                                <div className="absolute bottom-0 left-1/2 -translate-x-[calc(50%-2rem)] w-[90%] h-24">
+                                    <div className="h-full w-full rounded-t-lg border-t border-x border-accent/20 bg-accent/10 shadow-inner -skew-x-12 relative">
+                                        <div className="absolute top-2 left-2 w-2 h-2 rounded-full bg-accent/50 animate-pulse delay-100"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </BentoCard>
                     <FeatureCard icon={Sparkles} title="Content Rewriter" description="Rewrite and enhance existing content instantly." />
                     <FeatureCard icon={BrainCircuit} title="Brand Voice" description="Maintain a consistent brand voice across all content." />
-                    <FeatureCard icon={Languages} title="Multi-Language" description="Humanize text in multiple languages." />
-                    <FeatureCard icon={PenTool} title="Plagiarism Free" description="Ensure your content is original and plagiarism-free." />
                 </div>
             </div>
         </section>
