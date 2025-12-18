@@ -67,14 +67,17 @@ const AnimatedWaveform = () => {
     );
 };
 
-const FeatureCard = ({ icon: Icon, title, description, className }: { icon: React.ElementType, title: string, description: string, className?: string}) => (
+const FeatureCard = ({ icon: Icon, title, description, expandedDescription, className }: { icon: React.ElementType, title: string, description: string, expandedDescription: string, className?: string}) => (
     <BentoCard className={cn("justify-between", className)}>
         <div>
             <div className="h-12 w-12 rounded-lg bg-white/10 flex items-center justify-center mb-4">
                 <Icon className="h-6 w-6 text-foreground" />
             </div>
             <h3 className="font-headline text-2xl">{title}</h3>
-            <p className="text-white/70 mt-2 text-sm">{description}</p>
+            <p className="text-white/70 mt-2 text-sm h-10">{description}</p>
+            <div className="mt-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <p className="text-white/60 text-sm">{expandedDescription}</p>
+            </div>
         </div>
     </BentoCard>
 );
@@ -90,22 +93,38 @@ export default function BentoGrid() {
             </div>
             <div className="mx-auto max-w-7xl">
                 <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 auto-rows-[22rem] gap-6">
-                    <BentoCard className="md:col-span-2 lg:col-span-2 row-span-2">
+                    <BentoCard className="md:col-span-2 lg:col-span-2 row-span-2 group">
                         <div className="flex flex-col h-full">
                             <div className="flex-shrink-0">
                                 <h3 className="font-headline text-3xl">Voice Clone</h3>
-                                <p className="text-white/70 mt-2">The AI learns your unique writing style, making every piece of text unmistakably yours.</p>
+                                <p className="text-white/70 mt-2 transition-opacity duration-300 group-hover:opacity-0">The AI learns your unique writing style, making every piece of text unmistakably yours.</p>
+                                <p className="text-white/60 text-sm mt-2 absolute top-16 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                                    Provide a sample of your writing, and our AI will analyze your tone, sentence structure, and vocabulary. The result is content that sounds so much like you, no one will ever suspect it was AI-assisted. Perfect for maintaining brand consistency or personal voice across all your work.
+                                </p>
                             </div>
                             <div className="flex-grow flex items-end">
                                 <AnimatedWaveform />
                             </div>
                         </div>
                     </BentoCard>
-                    <FeatureCard icon={Search} title="SEO Guard" description="Humanize content without losing keyword rankings." />
-                    <FeatureCard icon={Bot} title="Bypass Detection" description="Evade all major AI detectors with confidence." />
-                    <BentoCard className="lg:col-span-2">
+                    <FeatureCard 
+                        icon={Search} 
+                        title="SEO Guard" 
+                        description="Humanize content without losing keyword rankings."
+                        expandedDescription="Our algorithm intelligently rewrites your text while protecting your critical SEO keywords, ensuring your content is both human-friendly and search engine-optimized."
+                    />
+                    <FeatureCard 
+                        icon={Bot} 
+                        title="Bypass Detection" 
+                        description="Evade all major AI detectors with confidence." 
+                        expandedDescription="We constantly update our models to stay ahead of detection algorithms from Turnitin, GPTZero, and others. Your content will be flagged as 100% human-written."
+                    />
+                    <BentoCard className="lg:col-span-2 group">
                         <h3 className="font-headline text-2xl">Batch Processing</h3>
-                        <p className="text-white/70 mt-2 text-sm">Process up to 50,000 words at once. Perfect for large documents and ebooks.</p>
+                        <p className="text-white/70 mt-2 text-sm transition-opacity duration-300 group-hover:opacity-0">Process up to 50,000 words at once. Perfect for large documents and ebooks.</p>
+                        <p className="text-white/60 text-sm mt-2 absolute top-16 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                           Tackle large projects with ease. Upload entire manuscripts, reports, or a batch of articles and let Ghostwriter AI humanize them in one go, saving you hours of manual work.
+                        </p>
                         <div className="mt-auto -mb-6 -mx-6 h-40 bg-grid-slate-900/[0.04] bg-grid-slate-100/[0.03] [mask-image:linear-gradient(0deg,black,transparent)] flex items-end">
                             <div className="relative w-full h-full">
                                 <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[90%] h-32">
@@ -121,8 +140,18 @@ export default function BentoGrid() {
                             </div>
                         </div>
                     </BentoCard>
-                    <FeatureCard icon={Sparkles} title="Content Rewriter" description="Rewrite and enhance existing content instantly." />
-                    <FeatureCard icon={BrainCircuit} title="Brand Voice" description="Maintain a consistent brand voice across all content." />
+                    <FeatureCard 
+                        icon={Sparkles} 
+                        title="Content Rewriter" 
+                        description="Rewrite and enhance existing content instantly."
+                        expandedDescription="Breathe new life into old articles or AI-generated drafts. Enhance clarity, improve flow, and elevate the overall quality of your text in seconds."
+                    />
+                    <FeatureCard 
+                        icon={BrainCircuit} 
+                        title="Brand Voice" 
+                        description="Maintain a consistent brand voice across all content."
+                        expandedDescription="Define a central brand voice profile and ensure every piece of content, from marketing copy to support docs, is perfectly aligned with your brand's identity."
+                    />
                 </div>
             </div>
         </section>
